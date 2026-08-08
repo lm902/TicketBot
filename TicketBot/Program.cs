@@ -1,16 +1,29 @@
-using Microsoft.Teams.Apps.Activities;
-using Microsoft.Teams.Apps.Extensions;
-using Microsoft.Teams.Plugins.AspNetCore.Extensions;
+using Microsoft.Teams.Apps;
+using TicketBot;
+
+DotEnv.LoadNearest();
 
 var builder = WebApplication.CreateBuilder(args);
-builder.AddTeams();
-var app = builder.Build();
-var teams = app.UseTeams();
 
-teams.OnMessage(async (context, cancellationToken) =>
-{
-    await context.Typing(cancellationToken: cancellationToken);
-    await context.Send($"you said '{context.Activity.Text}'", cancellationToken);
-});
+builder.Services.AddTeamsBotApplication(options => options.UseState());
+builder.Services.AddHttpClient();
+builder.Services.AddSingleton(BotConfig.FromEnvironment());
+builder.Services.AddSingleton<TriageAgent>();
+builder.Services.AddSingleton<TeamsFileDownloader>();
+builder.Services.AddSingleton<YouTrackAttachments>();
+builder.Services.AddSingleton<TicketBotHandler>();
+
+var app = builder.Build();
+
+var config = app.Services.GetRequiredService<BotConfig>();
+app.Logger.LogInformation(
+    "TicketBot configured. Model {Model} at {OpenAI}. YouTrack {YouTrack}, MCP {Mcp}.",
+    config.OpenAIModel,
+    config.OpenAIBaseUrl,
+    config.YouTrackUrl,
+    config.McpEndpoint);
+
+var teams = app.UseTeamsBotApplication();
+teams.OnMessage(app.Services.GetRequiredService<TicketBotHandler>().HandleMessageAsync);
 
 app.Run();

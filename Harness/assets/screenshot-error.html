@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  body { margin: 0; background: #f3f2f1; font-family: "Segoe UI", Arial, sans-serif; }
+  .app { width: 900px; height: 520px; position: relative; }
+  .toolbar { background: #6264a7; color: #fff; padding: 14px 20px; font-size: 18px; font-weight: 600; }
+  .content { padding: 24px; }
+  table { width: 100%; border-collapse: collapse; background: #fff; }
+  th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid #e1dfdd; font-size: 14px; }
+  th { background: #faf9f8; color: #605e5c; }
+  .status { color: #a4262c; font-weight: 600; }
+  .dialog {
+    position: absolute; top: 150px; left: 210px; width: 480px;
+    background: #fff; border: 1px solid #c8c6c4; box-shadow: 0 8px 24px rgba(0,0,0,.28);
+  }
+  .dialog-title { background: #a4262c; color: #fff; padding: 12px 16px; font-size: 15px; font-weight: 600; }
+  .dialog-body { padding: 18px 16px; font-size: 14px; color: #201f1e; line-height: 1.5; }
+  .dialog-body code { display: block; margin-top: 10px; background: #faf9f8; border: 1px solid #edebe9; padding: 8px; font-family: Consolas, monospace; font-size: 12px; color: #605e5c; }
+  .dialog-actions { padding: 0 16px 16px; text-align: right; }
+  .dialog-actions button { background: #6264a7; color: #fff; border: 0; padding: 8px 22px; font-size: 14px; }
+  .spinner { display: inline-block; width: 14px; height: 14px; border: 2px solid #c8c6c4; border-top-color: #6264a7; border-radius: 50%; vertical-align: -2px; }
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="toolbar">Timesheets &nbsp;›&nbsp; Pending approvals</div>
+  <div class="content">
+    <table>
+      <tr><th>Employee</th><th>Week ending</th><th>Hours</th><th>Status</th></tr>
+      <tr><td>M. Reyes</td><td>2026-08-02</td><td>40.0</td><td class="status">Submitted <span class="spinner"></span></td></tr>
+      <tr><td>P. Anand</td><td>2026-08-02</td><td>37.5</td><td class="status">Submitted</td></tr>
+      <tr><td>J. Okafor</td><td>2026-08-02</td><td>42.0</td><td class="status">Submitted</td></tr>
+    </table>
+  </div>
+  <div class="dialog">
+    <div class="dialog-title">Approval failed</div>
+    <div class="dialog-body">
+      The timesheet could not be approved. The server did not respond within 30 seconds.
+      <code>POST /api/timesheets/48213/approve — 504 Gateway Timeout
+correlationId: 7f3a91c2-approve-retry-3</code>
+    </div>
+    <div class="dialog-actions"><button>Close</button></div>
+  </div>
+</div>
+</body>
+</html>

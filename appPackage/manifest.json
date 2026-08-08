@@ -1,0 +1,46 @@
+{
+  "$schema": "https://developer.microsoft.com/en-us/json-schemas/teams/v1.19/MicrosoftTeams.schema.json",
+  "manifestVersion": "1.19",
+  "version": "1.0.0",
+  "id": "${{TEAMS_APP_ID}}",
+  "developer": {
+    "name": "Celayix",
+    "websiteUrl": "https://www.celayix.com",
+    "privacyUrl": "https://www.celayix.com/privacy",
+    "termsOfUseUrl": "https://www.celayix.com/terms"
+  },
+  "name": {
+    "short": "TicketBot",
+    "full": "TicketBot for YouTrack"
+  },
+  "description": {
+    "short": "Turns Teams threads into YouTrack issues.",
+    "full": "Mention TicketBot in a channel thread and it reads the discussion, judges the issue type and priority, files a structured YouTrack issue, and attaches any files shared in the thread."
+  },
+  "icons": {
+    "outline": "outline.png",
+    "color": "color.png"
+  },
+  "accentColor": "#6264A7",
+  "bots": [
+    {
+      "botId": "${{BOT_ID}}",
+      "scopes": [
+        "team"
+      ],
+      "supportsFiles": true,
+      "isNotificationOnly": false
+    }
+  ],
+  "validDomains": [],
+  "authorization": {
+    "permissions": {
+      "resourceSpecific": [
+        {
+          "name": "ChannelMessage.Read.Group",
+          "type": "Application"
+        }
+      ]
+    }
+  }
+}
