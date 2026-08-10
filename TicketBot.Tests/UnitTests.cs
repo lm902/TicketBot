@@ -1,5 +1,7 @@
 using System.Text.Json;
+using Microsoft.Teams.Apps;
 using Microsoft.Teams.Apps.Schema;
+using Microsoft.Teams.Core.Schema;
 
 namespace TicketBot.Tests;
 
@@ -102,6 +104,57 @@ public class AttachmentExtractionTests
         Name = name,
         Content = JsonDocument.Parse(content).RootElement,
     };
+}
+
+public class ThreadKeyTests
+{
+    [Fact]
+    public void RootPostAndItsRepliesShareOneThreadKey()
+    {
+        const string channel = "19:chan@thread.tacv2";
+
+        var root = ThreadTranscript.ThreadKey(Activity(channel, id: "1759881511856"));
+        var reply = ThreadTranscript.ThreadKey(Activity($"{channel};messageid=1759881511856", id: "1759944781430"));
+
+        Assert.Equal(root, reply);
+    }
+
+    [Fact]
+    public void SeparateThreadsInOneChannelGetSeparateKeys()
+    {
+        const string channel = "19:chan@thread.tacv2";
+
+        var first = ThreadTranscript.ThreadKey(Activity(channel, id: "1000"));
+        var second = ThreadTranscript.ThreadKey(Activity(channel, id: "2000"));
+        var replyToFirst = ThreadTranscript.ThreadKey(Activity($"{channel};messageid=1000", id: "1001"));
+
+        Assert.NotEqual(first, second);
+        Assert.Equal(first, replyToFirst);
+    }
+
+    [Fact]
+    public void PersonalChatStillProducesAStableKey()
+    {
+        var a = ThreadTranscript.ThreadKey(Activity("a:1x2y3z", id: "m1"));
+        var b = ThreadTranscript.ThreadKey(Activity("a:1x2y3z", id: "m1"));
+
+        Assert.Equal(a, b);
+    }
+
+    // MessageActivity is inbound-only with read-only properties, so build it from JSON like the SDK does.
+    private static MessageActivity Activity(string conversationId, string id) =>
+        MessageActivity.FromActivity(JsonSerializer.Deserialize<CoreActivity>($$"""
+            {
+              "type": "message",
+              "id": "{{id}}",
+              "channelId": "msteams",
+              "conversation": {
+                "id": "{{conversationId}}",
+                "conversationType": "channel",
+                "isGroup": true
+              }
+            }
+            """)!);
 }
 
 public class BotConfigTests

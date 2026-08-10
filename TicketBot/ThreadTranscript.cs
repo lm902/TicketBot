@@ -21,13 +21,29 @@ internal static class ThreadTranscript
     public const string StateKey = "thread";
 
     private const int MaxBufferedMessages = 200;
+    private const string MessageIdSeparator = ";messageid=";
     private const string TeamsFileDownloadInfo = "application/vnd.microsoft.teams.file.download.info";
 
-    /// <summary>Appends the activity to the per-conversation buffer and returns the whole thread.</summary>
+    /// <summary>
+    /// Teams gives a channel root post and its replies different conversation ids: the root has no
+    /// <c>;messageid=</c> suffix, replies carry the root's message id. Normalising both to the same
+    /// key keeps one buffer per thread instead of splitting the root away from its replies.
+    /// </summary>
+    public static string ThreadKey(MessageActivity activity)
+    {
+        var conversationId = activity.Conversation?.Id ?? string.Empty;
+
+        return conversationId.Contains(MessageIdSeparator, StringComparison.Ordinal)
+            ? conversationId
+            : $"{conversationId}{MessageIdSeparator}{activity.Id}";
+    }
+
+    /// <summary>Appends the activity to the per-thread buffer and returns the whole thread.</summary>
     public static List<BufferedMessage> Append(Context<MessageActivity> context)
     {
         var state = context.State.ConversationState;
-        var thread = state.Get<List<BufferedMessage>>(StateKey) ?? [];
+        var key = $"{StateKey}:{ThreadKey(context.Activity)}";
+        var thread = state.Get<List<BufferedMessage>>(key) ?? [];
 
         thread.Add(new BufferedMessage(
             Author: context.Activity.From?.Name ?? context.Activity.From?.Id ?? "unknown",
@@ -41,7 +57,7 @@ internal static class ThreadTranscript
         }
 
         // TurnState does not track mutations of a retrieved object, so write it back to mark it dirty.
-        state.Set(StateKey, thread);
+        state.Set(key, thread);
         return thread;
     }
 
