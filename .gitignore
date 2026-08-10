@@ -212,3 +212,8 @@ FakesAssemblies/
 # Microsoft 365 Agents Playground
 node_modules/
 devTools/
+
+# Local turn-state database
+state.db
+state.db-shm
+state.db-wal
