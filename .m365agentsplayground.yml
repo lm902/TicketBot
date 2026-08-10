@@ -1,0 +1,70 @@
+# Mocked Teams context for Microsoft 365 Agents Playground.
+# bot.id becomes activity.recipient.id, which the @mention check compares against.
+version: "0.1.1"
+tenantId: 00000000-0000-0000-0000-000000000001
+
+bot:
+  id: 00000000-0000-0000-0000-000000000011
+  name: TicketBot
+
+currentUser:
+  id: user-id-0
+  name: Dana Whitfield
+  userPrincipleName: dana@example.com
+  aadObjectId: 00000000-0000-0000-0000-000000000020
+  givenName: Dana
+  surname: Whitfield
+  email: dana@example.com
+
+# Exactly five users are required by the schema.
+users:
+  - id: user-id-1
+    name: Marco Reyes
+    userPrincipleName: marco@example.com
+    aadObjectId: 00000000-0000-0000-0000-000000000021
+    givenName: Marco
+    surname: Reyes
+    email: marco@example.com
+  - id: user-id-2
+    name: Priya Anand
+    userPrincipleName: priya@example.com
+    aadObjectId: 00000000-0000-0000-0000-000000000022
+    givenName: Priya
+    surname: Anand
+    email: priya@example.com
+  - id: user-id-3
+    name: Sam Doyle
+    userPrincipleName: sam@example.com
+    aadObjectId: 00000000-0000-0000-0000-000000000023
+    givenName: Sam
+    surname: Doyle
+    email: sam@example.com
+  - id: user-id-4
+    name: Jo Okafor
+    userPrincipleName: jo@example.com
+    aadObjectId: 00000000-0000-0000-0000-000000000024
+    givenName: Jo
+    surname: Okafor
+    email: jo@example.com
+  - id: user-id-5
+    name: Lena Fischer
+    userPrincipleName: lena@example.com
+    aadObjectId: 00000000-0000-0000-0000-000000000025
+    givenName: Lena
+    surname: Fischer
+    email: lena@example.com
+
+personalChat:
+  id: personal-chat-id
+
+groupChat:
+  id: group-chat-id
+  name: Support Triage
+
+team:
+  id: 19:playground-team@thread.tacv2
+  name: Product Support
+  aadGroupId: 00000000-0000-0000-0000-000000000031
+  channels:
+    - id: 19:playground-announcements@thread.tacv2
+      name: Announcements

@@ -1,0 +1,27 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "bot: run",
+      "type": "shell",
+      "command": "dotnet run --project TicketBot --launch-profile http",
+      "isBackground": true,
+      "problemMatcher": [],
+      "presentation": { "group": "playground", "panel": "dedicated" }
+    },
+    {
+      "label": "playground: start",
+      "type": "shell",
+      "command": "npx agentsplayground start --channel-id msteams --port 56150 --app-endpoint http://localhost:3978/api/messages",
+      "isBackground": true,
+      "problemMatcher": [],
+      "presentation": { "group": "playground", "panel": "dedicated" }
+    },
+    {
+      "label": "test: playground",
+      "dependsOn": ["bot: run", "playground: start"],
+      "dependsOrder": "parallel",
+      "problemMatcher": []
+    }
+  ]
+}

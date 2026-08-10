@@ -209,3 +209,6 @@ FakesAssemblies/
 
 # JetBrains Rider
 *.sln.iml
+# Microsoft 365 Agents Playground
+node_modules/
+devTools/
