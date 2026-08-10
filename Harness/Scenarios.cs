@@ -36,6 +36,17 @@ internal static class Scenarios
             Message("Dana Whitfield", "@TicketBot"),
         ],
 
+        "query" =>
+        [
+            Message("Marco Reyes", "Do we already have anything open about timesheet approvals timing out?"),
+            Message("Marco Reyes", "@TicketBot can you check and tell me what's already filed?"),
+        ],
+
+        "query-single" =>
+        [
+            Message("Priya Anand", "@TicketBot what's the current state of TEAMXP-4630 and who owns it?"),
+        ],
+
         _ => throw new ArgumentException($"Unknown scenario '{scenario}'.", nameof(scenario)),
     };
 

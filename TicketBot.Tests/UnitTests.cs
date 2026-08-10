@@ -160,14 +160,12 @@ public class ThreadKeyTests
 public class BotConfigTests
 {
     [Fact]
-    public void BuildsMcpEndpointWithToolWhitelist()
+    public void BuildsMcpEndpointWithoutAToolFilter()
     {
         var config = Config("https://acme.youtrack.cloud");
 
-        Assert.Equal("https://acme.youtrack.cloud/mcp", config.McpEndpoint.GetLeftPart(UriPartial.Path));
-        Assert.Contains("tools=find_projects", config.McpEndpoint.Query);
-        Assert.Contains("create_issue", config.McpEndpoint.Query);
-        Assert.DoesNotContain("update_issue", config.McpEndpoint.Query);
+        Assert.Equal("https://acme.youtrack.cloud/mcp", config.McpEndpoint.ToString());
+        Assert.Empty(config.McpEndpoint.Query);
     }
 
     [Fact]

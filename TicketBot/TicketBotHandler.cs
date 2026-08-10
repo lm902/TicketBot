@@ -55,11 +55,13 @@ internal sealed class TicketBotHandler(
         IReadOnlyList<DownloadedFile> files,
         CancellationToken cancellationToken)
     {
+        // Not created covers three outcomes: a question answered, an existing issue changed,
+        // or nothing done. The agent's own reply already says which, so pass it through.
         if (!result.Created || result.IssueId is not { Length: > 0 } issueId)
         {
             return result.ReplyMarkdown.Length > 0
                 ? result.ReplyMarkdown
-                : "I could not determine which project this belongs to. Which project should I file it in?";
+                : "I could not work out what you need. Could you say what to file, look up, or change?";
         }
 
         var reply = new StringBuilder();

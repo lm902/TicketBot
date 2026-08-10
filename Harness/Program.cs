@@ -19,6 +19,10 @@ await using var provider = services.BuildServiceProvider();
 var config = provider.GetRequiredService<BotConfig>();
 var agent = provider.GetRequiredService<TriageAgent>();
 
+// Printed so a shell-level OPENAI_MODEL override, which wins over .env, cannot silently
+// make these runs test a model that is not the deployed one.
+Console.WriteLine($"model: {config.OpenAIModel}");
+
 var command = args.Length > 0 ? args[0] : "tools";
 
 switch (command)

@@ -7,18 +7,9 @@ internal sealed record BotConfig(
     Uri YouTrackUrl,
     string YouTrackToken)
 {
-    /// <summary>MCP tool whitelist. Anything not listed here is unreachable for the agent.</summary>
-    private static readonly string[] McpTools =
-    [
-        "find_projects",
-        "get_project",
-        "get_issue_fields_schema",
-        "create_issue",
-        "search_issues",
-    ];
-
-    public Uri McpEndpoint { get; } =
-        new(new Uri(YouTrackUrl, "mcp"), $"?tools={string.Join(',', McpTools)}");
+    // No ?tools= filter: the bot is internal, so the agent gets the server's full tool set.
+    // The YouTrack token's own permissions are the boundary.
+    public Uri McpEndpoint { get; } = new(YouTrackUrl, "mcp");
 
     public static BotConfig FromEnvironment() => new(
         Required("OPENAI_API_KEY"),
